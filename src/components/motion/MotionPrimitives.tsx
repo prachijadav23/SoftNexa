@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   motion,
+  AnimatePresence,
   useScroll,
   useSpring,
   useTransform,
@@ -284,7 +286,8 @@ export function ScrollParallax({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+  const y = useSpring(rawY, { stiffness: 110, damping: 24, mass: 0.45 });
 
   return (
     <div ref={ref} className={className}>
@@ -495,5 +498,33 @@ export function ScrollWordReveal({
         );
       })}
     </p>
+  );
+}
+
+export function PageTransitionWrapper({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <main className="flex-1">{children}</main>;
+  }
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.main
+        key={pathname}
+        initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        exit={{ opacity: 0, y: -8, filter: "blur(3px)" }}
+        transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+        className="flex-1"
+      >
+        {children}
+      </motion.main>
+    </AnimatePresence>
   );
 }

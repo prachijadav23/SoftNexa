@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   motion,
+  AnimatePresence,
   useMotionValue,
   useMotionTemplate,
   useReducedMotion,
@@ -29,13 +30,35 @@ import {
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const heroPillars = [
-  { icon: Layers, label: "Custom ERP & CRM Systems" },
-  { icon: Cpu, label: "AI & Process Automation" },
-  { icon: Globe, label: "High-Speed Web Platforms" },
+  {
+    id: "erp",
+    icon: Layers,
+    short: "ERP & CRM",
+    label: "Custom ERP & CRM Systems",
+    summary: "Centralize inventory, sales pipelines, and approvals in one tailored workspace.",
+    href: "/services/erp-development",
+  },
+  {
+    id: "ai",
+    icon: Cpu,
+    short: "AI & n8n",
+    label: "AI & Process Automation",
+    summary: "Eliminate repetitive manual tasks with intelligent workflows and n8n agents.",
+    href: "/services/ai-business-automation",
+  },
+  {
+    id: "web",
+    icon: Globe,
+    short: "Web & Growth",
+    label: "High-Speed Web Platforms",
+    summary: "Modern Next.js websites engineered for authority, speed, and lead conversion.",
+    href: "/services/website-development",
+  },
 ];
 
 export function HeroSection() {
   const shouldReduceMotion = useReducedMotion();
+  const [mobilePillarIdx, setMobilePillarIdx] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const pointerX = useMotionValue(500);
   const pointerY = useMotionValue(300);
@@ -201,19 +224,81 @@ export function HeroSection() {
               </motion.div>
             </motion.div>
 
-            {/* Bottom 3-Column Mini Capability Strip */}
+            {/* Mobile & Tablet Interactive Quick-Solution Switcher (< lg) */}
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.28, ease: EASE_OUT_EXPO }}
+              className="mt-8 lg:hidden"
+            >
+              <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] p-1">
+                {heroPillars.map((pillar, idx) => {
+                  const active = idx === mobilePillarIdx;
+                  return (
+                    <button
+                      key={pillar.id}
+                      type="button"
+                      onClick={() => setMobilePillarIdx(idx)}
+                      className={`relative flex-1 rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${
+                        active ? "text-white" : "text-zinc-400 hover:text-zinc-200"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="mobileHeroPillarTab"
+                          transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                          className="absolute inset-0 rounded-lg bg-[#2563EB] shadow-[0_0_16px_rgba(37,99,235,0.45)]"
+                        />
+                      )}
+                      <span className="relative z-10">{pillar.short}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="glass-card-dark mt-3 rounded-2xl p-4">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={heroPillars[mobilePillarIdx].id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22 }}
+                    className="flex items-start justify-between gap-3"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-[#93C5FD]">
+                        {heroPillars[mobilePillarIdx].label}
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                        {heroPillars[mobilePillarIdx].summary}
+                      </p>
+                    </div>
+                    <Link
+                      href={heroPillars[mobilePillarIdx].href}
+                      aria-label={`Explore ${heroPillars[mobilePillarIdx].label}`}
+                      className="icon-3d-cube flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white"
+                    >
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
+
+            {/* Desktop 3-Column Mini Capability Strip (lg+) */}
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3, ease: EASE_OUT_EXPO }}
-              className="mt-12 grid grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/10"
+              className="mt-12 hidden lg:grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-6"
             >
               {heroPillars.map((pillar, idx) => {
                 const Icon = pillar.icon;
                 return (
                   <div
                     key={pillar.label}
-                    className={`group flex items-center gap-2.5 ${idx > 0 ? "sm:pl-5" : ""} ${idx < 2 ? "sm:pr-4" : ""}`}
+                    className={`group flex items-center gap-2.5 ${idx > 0 ? "pl-5" : ""} ${idx < 2 ? "pr-4" : ""}`}
                   >
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/15 text-[#60A5FA] ring-1 ring-blue-500/25 transition-colors group-hover:bg-[#2563EB] group-hover:text-white">
                       <Icon className="h-3.5 w-3.5" />

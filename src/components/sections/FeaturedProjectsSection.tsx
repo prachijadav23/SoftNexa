@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight, Info, LayoutGrid, GalleryHorizontalEnd } from "lucide-react";
 import { projects, projectCategories, type ProjectCategory } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
@@ -18,6 +18,7 @@ const statusColors: Record<string, string> = {
 
 export function FeaturedProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
+  const [mobileView, setMobileView] = useState<"swipe" | "grid">("swipe");
 
   const filteredProjects =
     activeCategory === "All"
@@ -80,10 +81,57 @@ export function FeaturedProjectsSection() {
           })}
         </div>
 
-        {/* Project Cards Grid */}
+        {/* Mobile & Tablet View Mode Switcher (< lg) */}
+        <div className="mt-5 flex items-center justify-center lg:hidden">
+          <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#080B14] p-1">
+            <button
+              type="button"
+              onClick={() => setMobileView("swipe")}
+              className={cn(
+                "relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                mobileView === "swipe" ? "text-white" : "text-zinc-400"
+              )}
+            >
+              {mobileView === "swipe" && (
+                <motion.span
+                  layoutId="projectViewMode"
+                  transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-[#2563EB]"
+                />
+              )}
+              <GalleryHorizontalEnd className="relative z-10 h-3.5 w-3.5" />
+              <span className="relative z-10">Swipe Deck</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileView("grid")}
+              className={cn(
+                "relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                mobileView === "grid" ? "text-white" : "text-zinc-400"
+              )}
+            >
+              {mobileView === "grid" && (
+                <motion.span
+                  layoutId="projectViewMode"
+                  transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-[#2563EB]"
+                />
+              )}
+              <LayoutGrid className="relative z-10 h-3.5 w-3.5" />
+              <span className="relative z-10">Grid View</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Project Cards Grid / Mobile Swipe Deck */}
         <motion.div
           layout
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className={cn(
+            "mt-8 lg:mt-10",
+            mobileView === "swipe"
+              ? "flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible"
+              : "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          )}
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
@@ -99,7 +147,10 @@ export function FeaturedProjectsSection() {
                 }}
                 whileTap={{ scale: 0.99 }}
                 transition={{ duration: 0.25 }}
-                className="glass-card-dark group flex flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300"
+                className={cn(
+                  "glass-card-dark group flex flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300",
+                  mobileView === "swipe" && "w-[84vw] sm:w-[62vw] md:w-[46vw] shrink-0 snap-center lg:w-auto lg:shrink"
+                )}
               >
                 <div>
                   <div className="relative h-52 overflow-hidden bg-[#080B14]">

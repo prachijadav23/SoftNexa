@@ -3,7 +3,11 @@ import { Inter, Manrope, Geist_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ScrollProgress } from "@/components/motion/MotionPrimitives";
+import { MobileDock } from "@/components/layout/MobileDock";
+import {
+  ScrollProgress,
+  PageTransitionWrapper,
+} from "@/components/motion/MotionPrimitives";
 import { company } from "@/data/company";
 import "./globals.css";
 
@@ -98,8 +102,9 @@ export default function RootLayout({
         <MotionConfig reducedMotion="user">
           <ScrollProgress />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <PageTransitionWrapper>{children}</PageTransitionWrapper>
           <Footer />
+          <MobileDock />
         </MotionConfig>
       </body>
     </html>
