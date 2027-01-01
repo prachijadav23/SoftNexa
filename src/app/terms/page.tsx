@@ -18,14 +18,14 @@ export default function TermsPage() {
         breadcrumbs={[{ label: "Terms & Conditions" }]}
       />
 
-      <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8 text-sm leading-relaxed text-[#475569] sm:text-base">
-          <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 text-xs text-slate-600">
+      <section className="bg-[#000000] py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <div className="rounded-xl border border-blue-500/20 bg-[#080B14] p-4 text-xs text-slate-300">
             Note: This terms template should be reviewed alongside final company registration details prior to production launch.
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#0F172A]">
+            <h2 className="font-display text-xl font-bold text-white">
               1. Acceptance of Terms
             </h2>
             <p className="mt-2">
@@ -34,7 +34,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#0F172A]">
+            <h2 className="font-display text-xl font-bold text-white">
               2. Services &amp; Project Agreements
             </h2>
             <p className="mt-2">
@@ -43,7 +43,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#0F172A]">
+            <h2 className="font-display text-xl font-bold text-white">
               3. Intellectual Property
             </h2>
             <p className="mt-2">
@@ -52,7 +52,7 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#0F172A]">
+            <h2 className="font-display text-xl font-bold text-white">
               4. Limitation of Liability
             </h2>
             <p className="mt-2">

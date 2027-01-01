@@ -20,11 +20,9 @@ export function SectionHeader({
   highlightTitle,
   description,
   align = "center",
-  theme = "light",
   className,
 }: SectionHeaderProps) {
   const isCenter = align === "center";
-  const isDark = theme === "dark";
 
   return (
     <FadeIn
@@ -40,8 +38,7 @@ export function SectionHeader({
           className={cn(
             "pointer-events-none select-none font-display text-[34px] font-extrabold uppercase tracking-widest sm:text-5xl lg:text-7xl",
             isCenter ? "left-1/2 -translate-x-1/2" : "left-0",
-            "absolute -top-4 sm:-top-6 z-0 max-w-full overflow-hidden whitespace-nowrap opacity-60",
-            isDark ? "text-white/[0.04]" : "text-slate-200/70"
+            "absolute -top-4 sm:-top-6 z-0 max-w-full overflow-hidden whitespace-nowrap text-white/[0.03]"
           )}
         >
           {watermark}
@@ -50,39 +47,22 @@ export function SectionHeader({
 
       <div className="relative z-10">
         {eyebrow && (
-          <div
-            className={cn(
-              "mb-2.5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider sm:text-sm",
-              isDark ? "text-[#06B6D4]" : "text-[#2563EB]"
-            )}
-          >
+          <div className="mb-2.5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#60A5FA] sm:text-sm">
             <span className="font-mono font-bold">{"//"}</span>
             <span>{eyebrow}</span>
           </div>
         )}
-        <h2
-          className={cn(
-            "font-display text-2xl font-bold tracking-tight sm:text-4xl lg:text-[42px] lg:leading-[1.15]",
-            isDark ? "text-white" : "text-[#0F172A]"
-          )}
-        >
+        <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.15]">
           {title}
           {highlightTitle && (
             <>
               {" "}
-              <span className={isDark ? "text-[#06B6D4]" : "text-[#2563EB]"}>
-                {highlightTitle}
-              </span>
+              <span className="text-[#60A5FA]">{highlightTitle}</span>
             </>
           )}
         </h2>
         {description && (
-          <p
-            className={cn(
-              "mt-4 text-base leading-relaxed sm:text-lg",
-              isDark ? "text-slate-300" : "text-[#475569]"
-            )}
-          >
+          <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base lg:text-lg">
             {description}
           </p>
         )}

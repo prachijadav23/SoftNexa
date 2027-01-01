@@ -3,7 +3,12 @@ import Image from "next/image";
 import { ExternalLink, Info } from "lucide-react";
 import { teamMembers } from "@/data/team";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { StaggerContainer, StaggerItem, FadeIn, InteractiveCard } from "@/components/motion/MotionPrimitives";
+import {
+  StaggerContainer,
+  StaggerItem,
+  FadeIn,
+  InteractiveCard,
+} from "@/components/motion/MotionPrimitives";
 
 const rolePhotos = [
   "/images/about-2.jpg",
@@ -14,7 +19,7 @@ const rolePhotos = [
 
 export function TeamSection() {
   return (
-    <section className="overflow-x-clip bg-white py-20 sm:py-24">
+    <section className="overflow-x-clip bg-[#05070D] py-20 sm:py-24 border-t border-blue-500/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Our Team"
@@ -25,8 +30,8 @@ export function TeamSection() {
         />
 
         <FadeIn delay={0.08} className="mx-auto mt-6 max-w-2xl">
-          <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-xs text-slate-600">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-blue-500/20 bg-[#080B14]/80 px-4 py-3 text-xs text-slate-300">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#60A5FA]" />
             <span>
               Team member profiles below are editable role placeholders pending official individual names and biographies.
             </span>
@@ -37,46 +42,46 @@ export function TeamSection() {
           {teamMembers.map((member, idx) => (
             <StaggerItem key={member.id}>
               <InteractiveCard>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-[#F8FAFC] transition-colors duration-200 hover:bg-white hover:border-[#2563EB] hover:shadow-lg">
-                <div className="relative h-48 w-full overflow-hidden bg-[#0B162C]">
-                  <Image
-                    src={rolePhotos[idx % rolePhotos.length]}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B162C]/70 via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-                      Role Profile
-                    </span>
-                    {member.linkedinUrl && (
-                      <a
-                        href={member.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${member.name} LinkedIn`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#0B162C] hover:bg-[#2563EB] hover:text-white transition-colors"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    )}
+                <article className="glass-card-dark group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-200">
+                  <div className="relative h-48 w-full overflow-hidden bg-[#080B14]">
+                    <Image
+                      src={rolePhotos[idx % rolePhotos.length]}
+                      alt={member.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105 opacity-85"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                      <span className="rounded-full bg-[#3B82F6]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                        Role Profile
+                      </span>
+                      {member.linkedinUrl && (
+                        <a
+                          href={member.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} LinkedIn`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#000000]/85 text-[#60A5FA] ring-1 ring-blue-400/30 hover:bg-[#3B82F6] hover:text-white transition-colors"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#2563EB]">
-                    {member.designation}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-                    {member.bio}
-                  </p>
-                </div>
-              </article>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-lg font-bold text-white">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-[#60A5FA]">
+                      {member.designation}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                      {member.bio}
+                    </p>
+                  </div>
+                </article>
               </InteractiveCard>
             </StaggerItem>
           ))}

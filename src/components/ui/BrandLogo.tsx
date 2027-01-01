@@ -27,7 +27,7 @@ export function BrandLogo({
         >
           <path
             d="M4 16.5L10.5 10L14 13.5L20 7.5"
-            stroke="#06B6D4"
+            stroke="#3B82F6"
             strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -45,11 +45,11 @@ export function BrandLogo({
       <div className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-lg font-bold tracking-tight",
+            "font-display text-xl font-bold tracking-tight",
             isLightText ? "text-white" : "text-[#0B162C]"
           )}
         >
-          Soft<span className="text-[#2563EB]">Nexa</span>
+          Soft<span className="text-[#60A5FA]">Nexa</span>
         </span>
         {showSubtext && (
           <span

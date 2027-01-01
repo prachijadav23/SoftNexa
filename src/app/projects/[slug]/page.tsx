@@ -44,91 +44,89 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         ]}
       />
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-[#000000] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {project.isPlaceholder && (
-            <div className="mb-10 flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-sm text-slate-700">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" />
+            <div className="mb-10 flex items-start gap-3 rounded-2xl border border-blue-500/25 bg-[#080B14]/90 p-4 text-sm text-slate-300">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]" />
               <div>
-                <strong className="text-[#0F172A]">Editable Solution Blueprint ({project.status}):</strong>{" "}
+                <strong className="text-white">Editable Solution Blueprint ({project.status}):</strong>{" "}
                 This case study represents a SoftNexa reference architecture. No client names or unverified metrics are fabricated here; final screenshots and approved client outcomes will be added upon project sign-off.
               </div>
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Main Case Study Content */}
             <div className="lg:col-span-8 space-y-10">
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+                <h2 className="font-display text-2xl font-bold text-white">
                   Project Overview
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#475569]">
+                <p className="mt-3 text-base leading-relaxed text-slate-300">
                   {project.overview}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
-                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                <div className="glass-card-dark rounded-2xl p-6">
+                  <h3 className="font-display text-lg font-bold text-white">
                     Business Challenge
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
                     {project.challenge}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
-                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                <div className="glass-card-dark rounded-2xl p-6">
+                  <h3 className="font-display text-lg font-bold text-white">
                     Proposed Solution
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
                     {project.solution}
                   </p>
                 </div>
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+                <h2 className="font-display text-2xl font-bold text-white">
                   Key Features &amp; Capabilities
                 </h2>
                 <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {project.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white p-4 text-sm text-[#0F172A]"
+                      className="glass-card-dark flex items-start gap-2.5 rounded-xl p-4 text-sm text-slate-200"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#60A5FA]" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Visual Preview Image */}
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#0B162C] shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-blue-500/20 bg-[#080B14] shadow-lg">
                 <div className="relative aspect-[16/9] w-full">
                   <Image
                     src={project.imageUrl}
                     alt={project.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 65vw"
-                    className="object-cover"
+                    className="object-cover opacity-90"
                   />
                 </div>
-                <div className="border-t border-white/10 bg-[#0B162C] px-6 py-4 text-xs text-slate-300">
+                <div className="border-t border-white/10 bg-[#080B14] px-6 py-4 text-xs text-slate-300">
                   Reference solution preview — request a live walkthrough with our engineering team for interactive demonstrations.
                 </div>
               </div>
 
               <div>
-                <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+                <h2 className="font-display text-2xl font-bold text-white">
                   Target Operational Outcomes
                 </h2>
                 <ul className="mt-4 space-y-2.5">
                   {project.expectedOutcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-start gap-2.5 text-sm text-[#475569]">
-                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#06B6D4]" />
+                    <li key={outcome} className="flex items-start gap-2.5 text-sm text-slate-300">
+                      <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#60A5FA]" />
                       <span>{outcome}</span>
                     </li>
                   ))}
@@ -136,37 +134,36 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               </div>
             </div>
 
-            {/* Sidebar */}
             <aside className="lg:col-span-4 space-y-6">
-              <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  <Layers className="h-4 w-4 text-[#2563EB]" />
+              <div className="glass-card-dark rounded-2xl p-6">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <Layers className="h-4 w-4 text-[#60A5FA]" />
                   Project Metadata
                 </div>
                 <dl className="mt-4 space-y-3 text-sm">
-                  <div className="flex justify-between border-b border-slate-200 pb-2">
-                    <dt className="text-slate-500">Industry</dt>
-                    <dd className="font-semibold text-[#0F172A]">{project.industry}</dd>
+                  <div className="flex justify-between border-b border-white/10 pb-2">
+                    <dt className="text-slate-400">Industry</dt>
+                    <dd className="font-semibold text-white">{project.industry}</dd>
                   </div>
-                  <div className="flex justify-between border-b border-slate-200 pb-2">
-                    <dt className="text-slate-500">Category</dt>
-                    <dd className="font-semibold text-[#0F172A]">{project.category}</dd>
+                  <div className="flex justify-between border-b border-white/10 pb-2">
+                    <dt className="text-slate-400">Category</dt>
+                    <dd className="font-semibold text-white">{project.category}</dd>
                   </div>
                   <div className="flex justify-between pb-1">
-                    <dt className="text-slate-500">Status</dt>
-                    <dd className="font-semibold text-[#2563EB]">{project.status}</dd>
+                    <dt className="text-slate-400">Status</dt>
+                    <dd className="font-semibold text-[#60A5FA]">{project.status}</dd>
                   </div>
                 </dl>
 
-                <div className="mt-6 pt-5 border-t border-slate-200">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <div className="mt-6 pt-5 border-t border-white/10">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                     Technology Stack
                   </h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0F172A]"
+                        className="rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-200"
                       >
                         {tech}
                       </span>
@@ -174,10 +171,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   </div>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-slate-200">
+                <div className="mt-6 pt-5 border-t border-white/10">
                   <Link
                     href="/contact"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
+                    className="btn-blue-glow flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white"
                   >
                     Request a Similar Solution
                     <ArrowRight className="h-4 w-4" />
@@ -187,7 +184,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#475569] hover:text-[#2563EB]"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-[#60A5FA]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to All Projects

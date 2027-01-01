@@ -11,8 +11,8 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#0B162C] text-slate-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="bg-black text-slate-300 border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
@@ -25,13 +25,13 @@ export function Footer() {
             </p>
             <div className="space-y-2.5 pt-2 text-sm text-slate-400">
               <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[#06B6D4] mt-0.5" />
+                <MapPin className="h-4 w-4 shrink-0 text-[#3B82F6] mt-0.5" />
                 <span>
                   {company.contact.city}, {company.contact.state}, {company.contact.country}
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+                <Mail className="h-4 w-4 shrink-0 text-[#3B82F6]" />
                 <a
                   href={`mailto:${company.contact.email}`}
                   className="hover:text-white transition-colors"
@@ -40,11 +40,11 @@ export function Footer() {
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#3B82F6]" />
                 <span>{company.contact.phone}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+                <Clock className="h-4 w-4 shrink-0 text-[#3B82F6]" />
                 <span>{company.contact.businessHours}</span>
               </div>
             </div>
@@ -109,7 +109,7 @@ export function Footer() {
             <div className="mt-6 pt-5 border-t border-white/10">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#06B6D4] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B82F6] hover:text-white transition-colors"
               >
                 Start a Project Discussion <ArrowUpRight className="h-4 w-4" />
               </Link>

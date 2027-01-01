@@ -11,7 +11,7 @@ export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="bg-[#F8FAFC] py-20 sm:py-24 border-t border-slate-200/70">
+    <section className="relative overflow-x-clip bg-[#05070D] py-20 sm:py-24 border-t border-blue-500/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Client Relationships"
@@ -20,29 +20,29 @@ export function TestimonialsSection() {
 
         <FadeIn delay={0.1} className="mx-auto mt-10 max-w-3xl">
           {approvedTestimonials.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-xs sm:p-10">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
+            <div className="glass-card-dark rounded-2xl border border-dashed border-blue-500/30 p-8 text-center sm:p-10">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#2563EB]/15 text-[#60A5FA] ring-1 ring-blue-400/25">
                 <ShieldCheck className="h-6 w-6" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-bold text-[#0F172A]">
+              <h3 className="mt-4 font-display text-lg font-bold text-white">
                 {testimonialsConfig.placeholderTitle}
               </h3>
-              <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#475569]">
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
                 {testimonialsConfig.placeholderDescription}
               </p>
             </div>
           ) : (
-            <div className="relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
-              <Quote className="h-8 w-8 text-[#2563EB]/25" />
-              <blockquote className="mt-4 text-lg leading-relaxed text-[#0F172A]">
+            <div className="glass-card-dark relative rounded-2xl p-8 sm:p-10">
+              <Quote className="h-8 w-8 text-[#60A5FA]/30" />
+              <blockquote className="mt-4 text-lg leading-relaxed text-white">
                 &ldquo;{approvedTestimonials[activeIndex].feedback}&rdquo;
               </blockquote>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                 <div>
-                  <div className="font-display text-base font-bold text-[#0F172A]">
+                  <div className="font-display text-base font-bold text-white">
                     {approvedTestimonials[activeIndex].clientName}
                   </div>
-                  <div className="text-xs text-[#475569]">
+                  <div className="text-xs text-slate-400">
                     {approvedTestimonials[activeIndex].designation},{" "}
                     {approvedTestimonials[activeIndex].company}
                   </div>
@@ -58,7 +58,7 @@ export function TestimonialsSection() {
                           prev === 0 ? approvedTestimonials.length - 1 : prev - 1
                         )
                       }
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:border-[#60A5FA] hover:text-white transition-colors"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -70,7 +70,7 @@ export function TestimonialsSection() {
                           prev === approvedTestimonials.length - 1 ? 0 : prev + 1
                         )
                       }
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:border-[#60A5FA] hover:text-white transition-colors"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

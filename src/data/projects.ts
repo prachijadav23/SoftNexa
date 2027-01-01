@@ -93,7 +93,7 @@ export const projects: ProjectItem[] = [
       "Transparent visibility into active deals and bottlenecks",
       "Structured historical record of every customer interaction",
     ],
-    accentColor: "#0EA5E9",
+    accentColor: "#2563EB",
     imageUrl: "/images/about-1.jpg",
   },
   {
@@ -124,7 +124,7 @@ export const projects: ProjectItem[] = [
       "Faster initial response times for incoming inquiries",
       "Reliable audit trail for every automated workflow run",
     ],
-    accentColor: "#06B6D4",
+    accentColor: "#3B82F6",
     imageUrl: "/images/project-ai.jpg",
   },
   {

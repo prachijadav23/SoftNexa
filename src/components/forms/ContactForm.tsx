@@ -116,10 +116,10 @@ export function ContactForm() {
 
   const inputClass = (field: string) =>
     cn(
-      "mt-1.5 block w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2",
+      "mt-1.5 block w-full rounded-xl border bg-[#080B14] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 transition-colors focus:outline-none focus:ring-2",
       errors[field]
-        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-        : "border-slate-300 focus:border-[#2563EB] focus:ring-blue-100"
+        ? "border-red-400 focus:border-red-500 focus:ring-red-500/25"
+        : "border-white/15 focus:border-[#60A5FA] focus:ring-blue-500/25"
     );
 
   return (
@@ -166,8 +166,8 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-[#0F172A]">
-            Full Name <span className="text-red-500">*</span>
+          <label htmlFor="fullName" className="block text-sm font-medium text-slate-200">
+            Full Name <span className="text-red-400">*</span>
           </label>
           <input
             id="fullName"
@@ -183,8 +183,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="companyName" className="block text-sm font-medium text-[#0F172A]">
-            Company Name <span className="text-red-500">*</span>
+          <label htmlFor="companyName" className="block text-sm font-medium text-slate-200">
+            Company Name <span className="text-red-400">*</span>
           </label>
           <input
             id="companyName"
@@ -204,8 +204,8 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-[#0F172A]">
-            Email Address <span className="text-red-500">*</span>
+          <label htmlFor="email" className="block text-sm font-medium text-slate-200">
+            Email Address <span className="text-red-400">*</span>
           </label>
           <input
             id="email"
@@ -221,8 +221,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-[#0F172A]">
-            Phone Number <span className="text-red-500">*</span>
+          <label htmlFor="phone" className="block text-sm font-medium text-slate-200">
+            Phone Number <span className="text-red-400">*</span>
           </label>
           <input
             id="phone"
@@ -240,8 +240,8 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="industry" className="block text-sm font-medium text-[#0F172A]">
-            Industry <span className="text-red-500">*</span>
+          <label htmlFor="industry" className="block text-sm font-medium text-slate-200">
+            Industry <span className="text-red-400">*</span>
           </label>
           <select
             id="industry"
@@ -263,8 +263,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="serviceRequired" className="block text-sm font-medium text-[#0F172A]">
-            Service Required <span className="text-red-500">*</span>
+          <label htmlFor="serviceRequired" className="block text-sm font-medium text-slate-200">
+            Service Required <span className="text-red-400">*</span>
           </label>
           <select
             id="serviceRequired"
@@ -290,7 +290,7 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="budget" className="block text-sm font-medium text-[#0F172A]">
+          <label htmlFor="budget" className="block text-sm font-medium text-slate-200">
             Project Budget <span className="text-slate-400 font-normal">(Optional)</span>
           </label>
           <select
@@ -313,8 +313,8 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="preferredContact" className="block text-sm font-medium text-[#0F172A]">
-            Preferred Contact Method <span className="text-red-500">*</span>
+          <label htmlFor="preferredContact" className="block text-sm font-medium text-slate-200">
+            Preferred Contact Method <span className="text-red-400">*</span>
           </label>
           <select
             id="preferredContact"
@@ -336,8 +336,8 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-[#0F172A]">
-          Project Description <span className="text-red-500">*</span>
+        <label htmlFor="description" className="block text-sm font-medium text-slate-200">
+          Project Description <span className="text-red-400">*</span>
         </label>
         <textarea
           id="description"
@@ -357,7 +357,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8] disabled:opacity-60 disabled:cursor-not-allowed"
+        className="btn-blue-glow inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {submitting ? (
           <>

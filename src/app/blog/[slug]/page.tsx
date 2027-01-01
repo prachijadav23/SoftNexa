@@ -43,28 +43,28 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
         ]}
       />
 
-      <article className="bg-white py-16 sm:py-20">
+      <article className="bg-[#000000] py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-center gap-4 border-b border-slate-200 pb-4 text-xs font-medium text-slate-500">
-            <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-[#2563EB]">
+          <div className="mb-8 flex items-center gap-4 border-b border-white/10 pb-4 text-xs font-medium text-slate-400">
+            <span className="rounded-full bg-blue-500/15 px-3 py-1 font-semibold text-[#60A5FA] ring-1 ring-blue-400/25">
               {post.publishedLabel}
             </span>
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5" />
+              <Clock className="h-3.5 w-3.5 text-[#60A5FA]" />
               {post.readTime}
             </span>
           </div>
 
-          <div className="space-y-6 text-base leading-relaxed text-[#475569] sm:text-lg">
+          <div className="space-y-6 text-base leading-relaxed text-slate-300 sm:text-lg">
             {post.content.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
           </div>
 
-          <div className="mt-12 border-t border-slate-200 pt-8">
+          <div className="mt-12 border-t border-white/10 pt-8">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#60A5FA] hover:text-blue-300"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to All Insights
